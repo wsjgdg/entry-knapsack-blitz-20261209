@@ -10,6 +10,10 @@ def main():
     out = []
     for _ in range(t):
         n = int(data[pos]); w = int(data[pos + 1]); pos += 2
+        if n <= 0 or w <= 0:
+            out.append("0")
+            pos += 2 * max(n, 0)
+            continue
         items = []
         for _ in range(n):
             items.append((int(data[pos]), int(data[pos + 1])))
